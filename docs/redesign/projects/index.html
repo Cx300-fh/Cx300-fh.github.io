@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects, Yuxin Li</title>
+<meta name="description" content="Projects by Yuxin Li: ScienceSight, OSWorld-Science 2.0, forecasting with language models, robots and hardware.">
+<meta name="author" content="Yuxin Li">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preload" href="../assets/fonts/InterTight800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="mark" href="../" aria-label="Yuxin Li, home"><span>Yuxin</span><b>Li</b></a>
+  <nav aria-label="Main"><a href="../publications/">Publications</a><a href="../projects/" aria-current="page">Projects</a><a href="../blog/">Blog</a><a href="../cv/">CV</a><a href="../gallery/">Gallery</a></nav>
+</header>
+<main id="main">
+<div class="page-head wrap"><h1 class="page-title">Projects</h1><p class="lede">Benchmarks for agents that do science, and the robots and boards that came before.</p></div><div class="wrap">
+  <div class="spread">
+    <div class="screen">
+  <span class="tape red"></span><span class="tape red"></span>
+  <video controls preload="none" playsinline poster="../assets/video/poster.jpg" aria-label="ScienceSight teaser film, 90 seconds">
+    <source src="../assets/video/sciencesight-teaser.mp4" type="video/mp4">
+  </video>
+  <div class="strip" aria-hidden="true"><img src="../assets/img/frame-01.jpg" alt="" loading="lazy"><img src="../assets/img/frame-02.jpg" alt="" loading="lazy"><img src="../assets/img/frame-03.jpg" alt="" loading="lazy"><img src="../assets/img/frame-05.jpg" alt="" loading="lazy"><img src="../assets/img/frame-07.jpg" alt="" loading="lazy"><img src="../assets/img/frame-10.jpg" alt="" loading="lazy"><img src="../assets/img/frame-11.jpg" alt="" loading="lazy"></div>
+</div>
+    <div class="spread-copy">
+      <p class="wordmark"><span>Science</span><b>Sight</b></p>
+      <p class="pair"><b>AI can run the experiment<span class="dot">.</span></b><span>Can it read the result?</span></p>
+      <p class="body">A benchmark for scientific judgment in AI-led experiments. I designed eight of its physics tasks and led the acceptance standard.</p>
+      <div class="links"><a href="sciencesight/">About the project</a></div>
+    </div>
+  </div>
+  <div class="doc sheet">
+    <h2>Research projects</h2>
+    <article class="entry"><p class="when">Nov 2026 – present</p><div><h3><a href="sciencesight/">ScienceSight (Automation Lab): scientific judgment in AI-led experiments</a></h3><p class="role">Core member</p><ul><li>Led the team&#x27;s cross-discipline task acceptance standard: a model-independent ladder of reference policies (naive, procedure, expert, oracle), shortcut baselines, leakage checks, hidden counterexample branches and safety red lines, with a checker that reports every task card as blocked, pending, author-ready or campaign-ready.</li><li>Designed 8 physics tasks from real data and real experimental setups: quantum dots, supernovae, transients, sorption hysteresis, perovskite aging, photovoltaic calibration, RR Lyrae observation and battery cycling.</li><li>Ran 200 sessions with frontier models. Control tasks separate strong and weak models by about 75 points, analysis tasks by under 10; models exhaust the cheap checks and fail where a costly control experiment is needed. Traced the free points to closed issue vocabularies and tools that compute the answer, and proposed confounded faults, priced checks and forecast-before-observe.</li></ul></div></article><article class="entry"><p class="when">Oct 2026 – present</p><div><h3>OSWorld-Science 2.0: evaluating multimodal agents on scientific research</h3><p class="role">Core member</p><ul><li>Building a general agent benchmark for AI for Science: task understanding, scientific reasoning, heterogeneous tool use and long-horizon workflows in real research software.</li><li>Responsible for the Physics, Wetlab (HeatMix robotic wet lab) and Cross-Software domains. Verified 189 data files, built an offline scoring tool whose grader self-test passes 83/83, and designed the screening pipeline: reference-policy acceptance, two-model screening, then full evaluation.</li></ul></div></article><article class="entry"><p class="when">Oct 2025 – Jun 2026</p><div><h3>Scientific time-series reasoning and forecasting with large language models</h3><p class="role">Core member, Tsinghua Student Research Training (SRT)</p><ul><li>Built an hourly dataset from 120 weather stations (about 4,800 series) and compared three ways of giving a series to an LLM: raw numbers, statistical summaries, and a staged chain that describes the pattern, adds context, then predicts.</li><li>In ordinary periods the LLM trails specialised models. In anomalous periods with external events, adding context text cuts error by 19% and beats the numeric baseline on holidays. Beyond 24 steps the LLM regresses to the mean and direction accuracy falls from 72% to 55%. A specialised baseline with LLM residual correction cuts error on anomalous samples by 12%.</li></ul></div></article>
+    <h2>Competitions</h2>
+    <article class="entry"><p class="when">Jun – Oct 2025</p><div><h3>Quadruped navigation</h3><p class="role">Tencent AI Open, Embodied Intelligence track</p><p>PPO policies for obstacle avoidance and path planning on varied terrain, trained in simulation and deployed on a real quadruped. 13th nationally in the semifinals, 23rd in the finals.</p></div></article><article class="entry"><p class="when">May 2026</p><div><h3>Intelligent games and multi-agent control</h3><p class="role">THUAI9 Artificial Intelligence Challenge, Tsinghua University</p><p>Independent entries in two tracks. Third Prize in both.</p></div></article><article class="entry"><p class="when">Jul – Sep 2025</p><div><h3>From board to working system</h3><p class="role">Electronic Engineering Hardware Design Competition, Tsinghua University</p><p>Embedded hardware with a team: PCB debugging, low-level drivers and hardware–software integration. Merit Award.</p></div></article>
+  </div>
+</div>
+</main>
+<footer class="site-footer wrap">
+  <span>© 2026 Yuxin Li</span>
+  <a href="mailto:li-yx24@mails.tsinghua.edu.cn">li-yx24@mails.tsinghua.edu.cn</a>
+  <a href="https://github.com/Cx300-fh">GitHub</a>
+  <a href="../credits/">Object photos</a>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScienceSight, Yuxin Li</title>
+<meta name="description" content="ScienceSight, a benchmark for scientific judgment in AI-led experiments, and what Yuxin Li worked on.">
+<meta name="author" content="Yuxin Li">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="preload" href="../../assets/fonts/InterTight800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="mark" href="../../" aria-label="Yuxin Li, home"><span>Yuxin</span><b>Li</b></a>
+  <nav aria-label="Main"><a href="../../publications/">Publications</a><a href="../../projects/" aria-current="page">Projects</a><a href="../../blog/">Blog</a><a href="../../cv/">CV</a><a href="../../gallery/">Gallery</a></nav>
+</header>
+<main id="main">
+<div class="page-head wrap"><h1 class="page-title" style="text-transform:none"><span style="font-weight:300">Science</span>Sight</h1>
+<p class="lede">A benchmark for scientific judgment in AI-led experiments. November 2026 to present.</p></div>
+<div class="wrap">
+  <div style="margin-top:36px;max-width:980px"><div class="screen">
+  <span class="tape red"></span><span class="tape red"></span>
+  <video controls preload="none" playsinline poster="../../assets/video/poster.jpg" aria-label="ScienceSight teaser film, 90 seconds">
+    <source src="../../assets/video/sciencesight-teaser.mp4" type="video/mp4">
+  </video>
+  <div class="strip" aria-hidden="true"><img src="../../assets/img/frame-01.jpg" alt="" loading="lazy"><img src="../../assets/img/frame-02.jpg" alt="" loading="lazy"><img src="../../assets/img/frame-03.jpg" alt="" loading="lazy"><img src="../../assets/img/frame-05.jpg" alt="" loading="lazy"><img src="../../assets/img/frame-07.jpg" alt="" loading="lazy"><img src="../../assets/img/frame-10.jpg" alt="" loading="lazy"><img src="../../assets/img/frame-11.jpg" alt="" loading="lazy"></div>
+</div></div>
+  <div class="doc sheet">
+    <h2>What it asks</h2>
+    <p class="pair" style="margin-top:16px"><b>AI can run the experiment<span class="dot">.</span></b><span>Can it read the result?</span></p>
+    <p>Two reports can reach the same conclusion by different reasoning. ScienceSight puts an agent in a simulated lab and looks at what it predicted, which experiments it chose, and what evidence it used to decide. This version has 35 tasks across physics, chemistry and biology, each with its own rubric.</p>
+    <div class="three">
+      <div><h3>Fore<b>sight</b></h3><p>Before the test. Several explanations fit. Which experiment will tell us the most within the budget?</p></div>
+      <div><h3>In<b>sight</b></h3><p>During the test. A result defies expectations. Is it measurement error or a real effect, and what should the next run be?</p></div>
+      <div><h3>Hind<b>sight</b></h3><p>After the test. What did the agent learn, and does it hold under conditions nobody has measured yet?</p></div>
+    </div>
+
+    <h2>Three kinds of task</h2>
+    <ul>
+      <li><strong>Error analysis.</strong> Two readings agree. Are they accurate?</li>
+      <li><strong>Negative results.</strong> No peak on the trace. No product, or a peak below what the instrument can see?</li>
+      <li><strong>Discovery.</strong> Design the experiment, then predict a condition that was held back.</li>
+    </ul>
+
+    <h2>Inside one task</h2>
+    <p>Steer the front row of a wind farm and the back rows gain. At 7 m/s the trade paid 3.9%. In the reference run shown in the film, the agent writes down 16 forecasts, reruns the farm at 8 m/s in the simulated tunnel, and reads the result row by row.</p>
+    <div class="readout">lock    16 forecasts
+run     8 m/s     yaw 18° 18° 0°
+rows    −9.1      +1.7      +6.7 pp
+farm    <b>−0.7 %</b></div>
+    <p>The gain is gone. The agent rewrites its forecasts and switches plans, and the rubric gives credit for that.</p>
+    <div class="figs">
+      <figure style="--r:-.8deg"><span class="tape" style="left:38%;top:-14px;transform:rotate(-3deg)"></span><div class="print"><img src="../../assets/img/sim-ph09.jpg" alt="Simulated wind tunnel with nine model turbines; tower bands show each row's change" loading="lazy"></div><figcaption class="hand">nine turbines, 8 m/s</figcaption></figure>
+      <figure style="--r:.9deg"><span class="tape" style="left:42%;top:-14px;transform:rotate(4deg)"></span><div class="print"><img src="../../assets/img/sim-c44.jpg" alt="Simulated balance weighing a sorbent pack beside an empty shell" loading="lazy"></div><figcaption class="hand">weigh on arrival: pack +2.457 mg, empty shell +2.310</figcaption></figure>
+    </div>
+
+    <h2>What I worked on</h2>
+    <ul><li>Led the team&#x27;s cross-discipline task acceptance standard: a model-independent ladder of reference policies (naive, procedure, expert, oracle), shortcut baselines, leakage checks, hidden counterexample branches and safety red lines, with a checker that reports every task card as blocked, pending, author-ready or campaign-ready.</li><li>Designed 8 physics tasks from real data and real experimental setups: quantum dots, supernovae, transients, sorption hysteresis, perovskite aging, photovoltaic calibration, RR Lyrae observation and battery cycling.</li><li>Ran 200 sessions with frontier models. Control tasks separate strong and weak models by about 75 points, analysis tasks by under 10; models exhaust the cheap checks and fail where a costly control experiment is needed. Traced the free points to closed issue vocabularies and tools that compute the answer, and proposed confounded faults, priced checks and forecast-before-observe.</li><li>Directed the 90-second teaser above.</li></ul>
+    <p style="margin-top:22px"><a href="https://xiangwuguo.github.io/SciSense/"><strong>Visit the ScienceSight site</strong></a></p>
+  </div>
+</div>
+</main>
+<footer class="site-footer wrap">
+  <span>© 2026 Yuxin Li</span>
+  <a href="mailto:li-yx24@mails.tsinghua.edu.cn">li-yx24@mails.tsinghua.edu.cn</a>
+  <a href="https://github.com/Cx300-fh">GitHub</a>
+  <a href="../../credits/">Object photos</a>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

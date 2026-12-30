@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV, Yuxin Li</title>
+<meta name="description" content="Curriculum vitae of Yuxin Li: education, projects, honors and skills.">
+<meta name="author" content="Yuxin Li">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preload" href="../assets/fonts/InterTight800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="mark" href="../" aria-label="Yuxin Li, home"><span>Yuxin</span><b>Li</b></a>
+  <nav aria-label="Main"><a href="../publications/">Publications</a><a href="../projects/">Projects</a><a href="../blog/">Blog</a><a href="../cv/" aria-current="page">CV</a><a href="../gallery/">Gallery</a></nav>
+</header>
+<main id="main">
+<div class="page-head wrap"><h1 class="page-title">CV</h1></div><div class="wrap">
+  <div class="cv-actions"><a href="../assets/Yuxin-Li-CV.pdf" download>Download PDF (English)</a><a href="../assets/Yuxin-Li-CV-zh.pdf" download>下载中文版 PDF</a></div>
+  <div class="doc sheet cv">
+    <header><h1>Yuxin Li</h1><p>li-yx24@mails.tsinghua.edu.cn &nbsp;|&nbsp; cx300-fh.github.io &nbsp;|&nbsp; github.com/Cx300-fh</p></header>
+    <h2>Education</h2>
+    <article class="entry"><h3>Tsinghua University</h3><p class="when">Aug 2024 – Jun 2028</p><div class="body"><p class="role">Electronic Information Science and Technology, Xinya College. GPA 3.7/4.0</p>
+      <p>Research interests: agentic systems, AI for science, embodied intelligence, world models. Focus on LLM-driven agent architecture, planning and tool use for complex tasks, automated scientific workflows, and verifiable closed-loop reasoning.</p></div></article>
+    <h2>Projects</h2>
+    <article class="entry"><h3>OSWorld-Science 2.0: evaluating multimodal agents on scientific research</h3><p class="when">Oct 2026 – present</p><div class="body"><p class="role">Core member</p><ul><li>Building a general agent benchmark for AI for Science: task understanding, scientific reasoning, heterogeneous tool use and long-horizon workflows in real research software.</li><li>Responsible for the Physics, Wetlab (HeatMix robotic wet lab) and Cross-Software domains. Verified 189 data files, built an offline scoring tool whose grader self-test passes 83/83, and designed the screening pipeline: reference-policy acceptance, two-model screening, then full evaluation.</li></ul></div></article><article class="entry"><h3>ScienceSight (Automation Lab): scientific judgment in AI-led experiments</h3><p class="when">Nov 2026 – present</p><div class="body"><p class="role">Core member</p><ul><li>Led the team&#x27;s cross-discipline task acceptance standard: a model-independent ladder of reference policies (naive, procedure, expert, oracle), shortcut baselines, leakage checks, hidden counterexample branches and safety red lines, with a checker that reports every task card as blocked, pending, author-ready or campaign-ready.</li><li>Designed 8 physics tasks from real data and real experimental setups: quantum dots, supernovae, transients, sorption hysteresis, perovskite aging, photovoltaic calibration, RR Lyrae observation and battery cycling.</li><li>Ran 200 sessions with frontier models. Control tasks separate strong and weak models by about 75 points, analysis tasks by under 10; models exhaust the cheap checks and fail where a costly control experiment is needed. Traced the free points to closed issue vocabularies and tools that compute the answer, and proposed confounded faults, priced checks and forecast-before-observe.</li></ul></div></article><article class="entry"><h3>Scientific time-series reasoning and forecasting with large language models</h3><p class="when">Oct 2025 – Jun 2026</p><div class="body"><p class="role">Core member, Tsinghua Student Research Training (SRT)</p><ul><li>Built an hourly dataset from 120 weather stations (about 4,800 series) and compared three ways of giving a series to an LLM: raw numbers, statistical summaries, and a staged chain that describes the pattern, adds context, then predicts.</li><li>In ordinary periods the LLM trails specialised models. In anomalous periods with external events, adding context text cuts error by 19% and beats the numeric baseline on holidays. Beyond 24 steps the LLM regresses to the mean and direction accuracy falls from 72% to 55%. A specialised baseline with LLM residual correction cuts error on anomalous samples by 12%.</li></ul></div></article><article class="entry"><h3>MBench: long-term memory of video world models</h3><p class="when">Jan 2026 – Jul 2026</p><div class="body"><p class="role">Co-author, arXiv 2606.00793</p><ul><li>A benchmark that splits memory into entity, environment and causal consistency (12 sub-dimensions), in two settings: MBench-A (action-conditioned, leave and return) and MBench-T (text continuation).</li><li>Evaluated Cosmos-Predict 2.5, HY-WorldPlay and other models, and analysed how memory and consistency degrade over long generations.</li></ul></div></article><article class="entry"><h3>ParallelWorld: test-time scaling for embodied reasoning</h3><p class="when">Aug 2026 – Nov 2026</p><div class="body"><p class="role">Co-author, arXiv 2608.22971, under review</p><ul><li>Co-developed a test-time scaling framework that rolls out future states and searches over branches with a verifier, improving planning and decisions on complex tasks.</li><li>Ran training on the HarnessVLA framework. On LIBERO-Pro, across 8 settings of instruction redirection and position swap (800 episodes), ParallelWorld beats HarnessVLA in every setting: mean success 61.1% to 70.5%, Spatial position swap 56% to 83%, Object instruction redirection 79% to 94%. Adapting search width to decision uncertainty reaches 73.3% (fixed K=4: 36.7%) in about half the time (2,402 s against 4,890 s).</li></ul></div></article>
+    <h2>Honors</h2>
+    <ul><li>Tencent AI Open, Embodied Intelligence track: 13th nationally in the semifinals, 23rd in the finals</li><li>41st National Undergraduate Physics Competition: Third Prize</li><li>THUAI9 Artificial Intelligence Challenge, Tsinghua University: Third Prize in the individual and adversarial tracks</li><li>Electronic Engineering Hardware Design Competition, Tsinghua University: Merit Award</li><li>Tsinghua University scholarships for excellence in social work and in social practice</li></ul>
+    <h2>Skills</h2>
+    <ul><li><strong>Agent systems:</strong> agent harnesses, tool calling, task planning, test-time search, verifiers, closed-loop execution, automated evaluation</li><li><strong>AI engineering:</strong> LLM and VLM applications, post-training, LoRA, PyTorch, prompt engineering</li><li><strong>Tools:</strong> Python, C/C++, Bash, Linux, Git</li></ul>
+  </div>
+</div>
+</main>
+<footer class="site-footer wrap">
+  <span>© 2026 Yuxin Li</span>
+  <a href="mailto:li-yx24@mails.tsinghua.edu.cn">li-yx24@mails.tsinghua.edu.cn</a>
+  <a href="https://github.com/Cx300-fh">GitHub</a>
+  <a href="../credits/">Object photos</a>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
