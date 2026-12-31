@@ -108,7 +108,6 @@ OTHER_PROJECTS = [
 ]
 CREDITS = [
     ("Basketball", "Molten GL7", "Verpacker Ing.", "Public domain", "https://commons.wikimedia.org/wiki/File:Molten_GL7.jpg"),
-    ("Sneakers", "1985 Air Jordan 1s, Smithsonian", "Smithsonian Institution", "CC0", "https://commons.wikimedia.org/wiki/File:1985_Air_Jordan_1s.jpg"),
     ("Cassette", "Sony Duad cassette", "Retired electrician", "CC0", "https://commons.wikimedia.org/wiki/File:Sony_Duad_(Japanese_market_Ferri_Chrome)_cassette_(transparent).png"),
     ("Record", "12-inch vinyl LP", "Evan-Amos", "Public domain", "https://commons.wikimedia.org/wiki/File:12in-Vinyl-LP-Record-Angle.jpg"),
     ("Headphones", "Sony MDR-CD580", "Evan-Amos", "Public domain", "https://commons.wikimedia.org/wiki/File:Sony-MDR-CD580-Headphones.jpg"),
@@ -249,7 +248,7 @@ def strip(root, frames):
 
 def film(root):
     return f"""<div class="screen">
-  <span class="tape red"></span><span class="tape red"></span>
+  <span class="tape"></span><span class="tape"></span>
   <video controls preload="none" playsinline poster="{root}assets/video/poster.jpg" aria-label="ScienceSight teaser film, 90 seconds">
     <source src="{root}assets/video/sciencesight-teaser.mp4" type="video/mp4">
   </video>
@@ -296,9 +295,9 @@ def home():
       <div class="links"><a href="cv/">CV</a><a href="https://github.com/Cx300-fh">GitHub</a><a href="mailto:{EMAIL}">Email</a></div>
     </div>
 
-    <a class="thing flat m-hide" href="cv/" style="--x:5;--y:31;--w:12.4;--r:-1.5deg;--z:4">{CLIP}
+    <a class="thing flat m-hide" href="cv/" style="--x:5;--y:31;--w:12.4;--r:-1.5deg;--z:4">
       <img class="sheet-img" src="{r}assets/img/cv-sheet.jpg" alt="Curriculum vitae" width="700" height="991">
-      <span class="idphoto"><img src="{r}assets/img/id-photo.jpg" alt=""></span><span class="tag hand">CV</span></a>
+      <span class="idphoto"><span class="tape"></span><img src="{r}assets/img/id-photo.jpg" alt=""></span><span class="tag hand">CV</span></a>
     <a class="thing flat m-hide" href="publications/" style="--x:20;--y:31;--w:17;--z:4">
       <span class="stack">{CLIP}<span class="print p-back"><img src="{r}assets/img/mbench.jpg" alt=""></span><span class="print p-front"><img src="{r}assets/img/parallelworld.jpg" alt="Papers"></span></span>
       <span class="tag hand">papers</span></a>
@@ -310,7 +309,7 @@ def home():
     <div class="pile">
     <div class="thing" data-kind="record" style="--x:60.6;--y:3.9;--w:20;--h:.4;--z:2;--mx:24;--my:3;--mw:46"><img class="spin" src="{o}vinyl.webp" alt="" aria-hidden="true"></div>
     <div class="thing flat" style="--x:49.5;--y:3.4;--w:20.6;--r:-3deg;--z:3;--mx:3;--my:2;--mw:47"><img src="{o}sleeve.jpg" alt="" aria-hidden="true"></div>
-    <div class="thing" style="--x:73.4;--y:10.6;--w:10.2;--r:9deg;--h:2.2;--z:6;--mx:54;--my:13;--mw:24"><img src="{o}headphones.webp" alt="" aria-hidden="true"></div>
+    <div class="thing" style="--x:85.4;--y:41.4;--w:11.4;--r:-8deg;--h:2.2;--z:6;--mx:73;--my:104;--mw:23"><img src="{o}headphones.webp" alt="" aria-hidden="true"></div>
     <div class="thing" style="--x:50.6;--y:21.4;--w:8.6;--r:-7deg;--h:.9;--z:6;--mx:5;--my:42;--mw:21"><img src="{o}cassette.webp" alt="" aria-hidden="true"><span class="hand cassette-label">R&amp;B / hip-hop</span></div>
 
     <div class="thing flat" style="--x:82.4;--y:3.2;--w:15.6;--r:2deg;--z:2;--mx:50;--my:46;--mw:46"><span class="tape" style="left:38%;top:-.9cqw;transform:rotate(-4deg)"></span><span class="print"><img src="{o}wave.jpg" alt="" aria-hidden="true"></span></div>
@@ -321,20 +320,19 @@ def home():
     <div class="thing" style="--x:85;--y:24.4;--w:12.4;--r:-12deg;--h:2.4;--z:6;--mx:8;--my:71;--mw:31"><img src="{o}camera-top.webp" alt="" aria-hidden="true"></div>
     <div class="thing" style="--x:96.4;--y:35.4;--w:2.4;--r:14deg;--h:1.6;--z:7;--mx:42;--my:92;--mw:6"><img src="{o}film.webp" alt="" aria-hidden="true"></div>
     <div class="thing flat" style="--x:70.8;--y:31.2;--w:11.4;--r:-6deg;--z:3;--mx:50;--my:84;--mw:38"><img src="{o}la-postcard.jpg" alt="" aria-hidden="true"></div>
-    <div class="thing flat" style="--x:89.8;--y:38;--w:7.6;--r:6deg;--z:3;--mx:74;--my:102;--mw:22"><span class="print snap"><img src="{o}palms.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:76.2;--y:44.6;--w:7.8;--r:5deg;--z:3;--mx:47;--my:131;--mw:21"><span class="print snap"><img src="{o}palms.jpg" alt="" aria-hidden="true"></span></div>
 
     <div class="thing flat m-hide" style="--x:50;--y:47.4;--w:12.4;--r:-3deg;--z:3"><span class="print snap"><img src="{o}bigsur.jpg" alt="" aria-hidden="true"></span></div>
     <div class="thing" data-kind="ball" style="--x:51.4;--y:30.4;--w:17.4;--h:3.4;--z:7;--mx:4;--my:104;--mw:38"><img class="spin" src="{o}basketball.webp" alt="" aria-hidden="true"></div>
-    <div class="thing" style="--x:64.4;--y:45.4;--w:10.4;--r:-10deg;--h:1.8;--z:7;--mx:46;--my:110;--mw:25"><img src="{o}controller.webp" alt="" aria-hidden="true"></div>
-    <div class="thing" style="--x:74.6;--y:45.6;--w:23.6;--r:-3deg;--h:2;--z:6;--mx:32;--my:134;--mw:64"><img src="{o}jordans.webp" alt="" aria-hidden="true"></div>
+    <div class="thing" style="--x:64.4;--y:45.4;--w:10.4;--r:-10deg;--h:1.8;--z:7;--mx:46;--my:106;--mw:25"><img src="{o}controller.webp" alt="" aria-hidden="true"></div>
 
-    <div class="thing flat" style="--x:5;--y:61;--w:13.6;--r:-3deg;--z:3;--mx:4;--my:170;--mw:45"><span class="print"><img src="{o}card-eiffel.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat" style="--x:17.4;--y:62.2;--w:13.6;--r:2deg;--z:4;--mx:51;--my:173;--mw:45"><span class="print"><img src="{o}card-venice.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat" style="--x:29.8;--y:60.6;--w:13.6;--r:-1.5deg;--z:3;--mx:5;--my:203;--mw:45"><span class="print"><img src="{o}card-greatwall.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat" style="--x:42.2;--y:62.4;--w:13.6;--r:3deg;--z:4;--mx:50;--my:206;--mw:45"><span class="print"><img src="{o}card-taj.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:5;--y:61;--w:13.6;--r:-3deg;--z:3;--mx:4;--my:164;--mw:45"><span class="print"><img src="{o}card-eiffel.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:17.4;--y:62.2;--w:13.6;--r:2deg;--z:4;--mx:51;--my:167;--mw:45"><span class="print"><img src="{o}card-venice.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:29.8;--y:60.6;--w:13.6;--r:-1.5deg;--z:3;--mx:5;--my:197;--mw:45"><span class="print"><img src="{o}card-greatwall.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:42.2;--y:62.4;--w:13.6;--r:3deg;--z:4;--mx:50;--my:200;--mw:45"><span class="print"><img src="{o}card-taj.jpg" alt="" aria-hidden="true"></span></div>
     <div class="thing flat m-hide" style="--x:54.6;--y:60.8;--w:13.6;--r:-2deg;--z:3"><span class="print"><img src="{o}card-neuschwanstein.jpg" alt="" aria-hidden="true"></span></div>
     <div class="thing flat m-hide" style="--x:67;--y:62.6;--w:13.6;--r:1.5deg;--z:4"><span class="print"><img src="{o}card-liberty.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat m-hide" style="--x:80.6;--y:59.4;--w:9.4;--r:5deg;--z:5"><span class="print"><img src="{o}card-sphinx.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat m-hide" style="--x:81.4;--y:61;--w:9.4;--r:5deg;--z:5"><span class="print"><img src="{o}card-sphinx.jpg" alt="" aria-hidden="true"></span></div>
     </div>
     <span class="hand hint" aria-hidden="true">go on, move things around</span>
     <button class="tidy" type="button" hidden data-tidy>Tidy the desk</button>
@@ -374,6 +372,7 @@ def home():
       <p>My work has moved from world models and embodied reasoning, with Prof. Yueqi Duan’s group (MBench, ParallelWorld), toward agent systems and AI for science: ScienceSight and OSWorld-Science 2.0.</p>
       <p>Off the clock: R&amp;B and hip-hop, basketball, travel and photography. I also make videos with Tsinghua’s student press corps.</p>
       <div class="links"><a href="cv/">Curriculum vitae</a><a href="https://github.com/Cx300-fh">GitHub</a></div>
+      <p class="hand" aria-hidden="true">Yuxin</p>
     </div>
     <div class="address">
       <div class="stamp"><img src="{r}assets/img/dog.jpg" alt="" aria-hidden="true"></div>{POSTMARK}
