@@ -203,9 +203,25 @@ def authors(s):
     return f"{escape(a)}<strong>Yuxin Li</strong>{escape(b)}"
 
 
-def page(path, title, desc, body, active="", root=""):
+def header_html(root, active=""):
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{root}{href}"{cur if label == active else ""}>{label}</a>' for label, href in NAV)
+    return f"""<header class="site-header wrap">
+  <a class="mark" href="{root or './'}" aria-label="Yuxin Li, home"><span>Yuxin</span><b>Li</b></a>
+  <nav aria-label="Main">{nav}</nav>
+</header>"""
+
+
+def footer_html(root):
+    return f"""<footer class="site-footer wrap">
+  <span>© 2026 Yuxin Li</span>
+  <a href="mailto:{EMAIL}">{EMAIL}</a>
+  <a href="https://github.com/Cx300-fh">GitHub</a>
+  <a href="{root}credits/">Object photos</a>
+</footer>"""
+
+
+def page(path, title, desc, body, active="", root=""):
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -220,19 +236,11 @@ def page(path, title, desc, body, active="", root=""):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header wrap">
-  <a class="mark" href="{root or './'}" aria-label="Yuxin Li, home"><span>Yuxin</span><b>Li</b></a>
-  <nav aria-label="Main">{nav}</nav>
-</header>
+{header_html(root, active)}
 <main id="main">
 {body}
 </main>
-<footer class="site-footer wrap">
-  <span>© 2026 Yuxin Li</span>
-  <a href="mailto:{EMAIL}">{EMAIL}</a>
-  <a href="https://github.com/Cx300-fh">GitHub</a>
-  <a href="{root}credits/">Object photos</a>
-</footer>
+{footer_html(root)}
 <script src="{root}assets/site.js" defer></script>
 </body>
 </html>
@@ -295,44 +303,43 @@ def home():
       <div class="links"><a href="cv/">CV</a><a href="https://github.com/Cx300-fh">GitHub</a><a href="mailto:{EMAIL}">Email</a></div>
     </div>
 
-    <a class="thing flat m-hide" href="cv/" style="--x:5;--y:31;--w:12.4;--r:-1.5deg;--z:4">
+    <a class="thing flat m-hide" href="cv/" style="--x:4.6;--y:26.2;--w:10.2;--r:-1.5deg;--z:4">
       <img class="sheet-img" src="{r}assets/img/cv-sheet.jpg" alt="Curriculum vitae" width="700" height="991">
       <span class="idphoto"><span class="tape"></span><img src="{r}assets/img/id-photo.jpg" alt=""></span><span class="tag hand">CV</span></a>
-    <a class="thing flat m-hide" href="publications/" style="--x:20;--y:31;--w:17;--z:4">
+    <a class="thing flat m-hide" href="publications/" style="--x:16.8;--y:26.2;--w:14.2;--z:4">
       <span class="stack">{CLIP}<span class="print p-back"><img src="{r}assets/img/mbench.jpg" alt=""></span><span class="print p-front"><img src="{r}assets/img/parallelworld.jpg" alt="Papers"></span></span>
       <span class="tag hand">papers</span></a>
-    <a class="thing flat m-hide" href="blog/" style="--x:38.8;--y:31.4;--w:10;--r:2deg;--z:4">
+    <a class="thing flat m-hide" href="blog/" style="--x:32.6;--y:26.6;--w:8.4;--r:2deg;--z:4">
       <span class="minicard">Planner × Skill<br>Astra: Embodiment<br>Is Not Dead</span><span class="tag hand">notes</span></a>
-    <a class="thing flat m-hide" href="projects/sciencesight/" style="--x:20;--y:47.4;--w:27;--r:-1deg;--z:4" aria-label="ScienceSight, the film">
+    <a class="thing flat m-hide" href="projects/sciencesight/" style="--x:16.8;--y:41.4;--w:23.6;--r:-1deg;--z:4" aria-label="ScienceSight, the film">
       {strip(r, [1, 3, 8, 9, 11])}<span class="tag hand">ScienceSight, the film</span></a>
 
     <div class="pile">
-    <div class="thing" data-kind="record" style="--x:60.6;--y:3.9;--w:20;--h:.4;--z:2;--mx:24;--my:3;--mw:46"><img class="spin" src="{o}vinyl.webp" alt="" aria-hidden="true"></div>
-    <div class="thing flat" style="--x:49.5;--y:3.4;--w:20.6;--r:-3deg;--z:3;--mx:3;--my:2;--mw:47"><img src="{o}sleeve.jpg" alt="" aria-hidden="true"></div>
-    <div class="thing" style="--x:85.4;--y:41.4;--w:11.4;--r:-8deg;--h:2.2;--z:6;--mx:73;--my:104;--mw:23"><img src="{o}headphones.webp" alt="" aria-hidden="true"></div>
-    <div class="thing" style="--x:50.6;--y:21.4;--w:8.6;--r:-7deg;--h:.9;--z:6;--mx:5;--my:42;--mw:21"><img src="{o}cassette.webp" alt="" aria-hidden="true"><span class="hand cassette-label">R&amp;B / hip-hop</span></div>
+    <div class="thing" data-kind="record" style="--x:51.4;--y:2.8;--w:15.8;--h:.4;--z:2;--mx:24;--my:3;--mw:46"><img class="spin" src="{o}vinyl.webp" alt="" aria-hidden="true"></div>
+    <div class="thing flat" style="--x:43.4;--y:2.4;--w:16.4;--r:-3deg;--z:3;--mx:3;--my:2;--mw:47"><img src="{o}sleeve.jpg" alt="" aria-hidden="true"></div>
+    <div class="thing" style="--x:44.2;--y:15.6;--w:7.2;--r:-7deg;--h:.9;--z:6;--mx:5;--my:42;--mw:21"><img src="{o}cassette.webp" alt="" aria-hidden="true"><span class="hand cassette-label">R&amp;B / hip-hop</span></div>
+    <div class="thing" style="--x:68.4;--y:1.6;--w:3.1;--r:-8deg;--h:.3;--z:5;--mx:84;--my:3;--mw:10"><img class="sticker" src="{r}assets/img/dog.jpg" alt="" aria-hidden="true"></div>
+    <div class="thing flat" style="--x:70.4;--y:2.4;--w:12.8;--r:2deg;--z:2;--mx:50;--my:46;--mw:46"><span class="tape" style="left:38%;top:-.7cqw;transform:rotate(-4deg)"></span><span class="print"><img src="{o}wave.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat m-hide" style="--x:76.8;--y:9.6;--w:7.4;--r:-5deg;--z:3"><span class="print"><img src="{o}vangogh.jpg" alt="" aria-hidden="true"></span></div>
 
-    <div class="thing flat" style="--x:82.4;--y:3.2;--w:15.6;--r:2deg;--z:2;--mx:50;--my:46;--mw:46"><span class="tape" style="left:38%;top:-.9cqw;transform:rotate(-4deg)"></span><span class="print"><img src="{o}wave.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat m-hide" style="--x:89.6;--y:12.4;--w:9;--r:-5deg;--z:3"><span class="print"><img src="{o}vangogh.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing" style="--x:79.4;--y:2.4;--w:3.7;--r:-8deg;--h:.3;--z:5;--mx:84;--my:3;--mw:10"><img class="sticker" src="{r}assets/img/dog.jpg" alt="" aria-hidden="true"></div>
+    <div class="thing flat" style="--x:85.4;--y:1.8;--w:12.8;--r:3deg;--z:2;--mx:4;--my:66;--mw:38"><img class="hero-map" src="{o}map-beijing.jpg" alt="" aria-hidden="true"></div>
+    <div class="thing" style="--x:86.4;--y:3.4;--w:10.8;--r:-12deg;--h:2.4;--z:6;--mx:8;--my:71;--mw:31"><img src="{o}camera-top.webp" alt="" aria-hidden="true"></div>
+    <div class="thing" style="--x:96.6;--y:13.2;--w:2.1;--r:14deg;--h:1.6;--z:7;--mx:42;--my:92;--mw:6"><img src="{o}film.webp" alt="" aria-hidden="true"></div>
 
-    <div class="thing flat" style="--x:83.6;--y:22.4;--w:14.6;--r:3deg;--z:2;--mx:4;--my:66;--mw:38"><img class="hero-map" src="{o}map-beijing.jpg" alt="" aria-hidden="true"></div>
-    <div class="thing" style="--x:85;--y:24.4;--w:12.4;--r:-12deg;--h:2.4;--z:6;--mx:8;--my:71;--mw:31"><img src="{o}camera-top.webp" alt="" aria-hidden="true"></div>
-    <div class="thing" style="--x:96.4;--y:35.4;--w:2.4;--r:14deg;--h:1.6;--z:7;--mx:42;--my:92;--mw:6"><img src="{o}film.webp" alt="" aria-hidden="true"></div>
-    <div class="thing flat" style="--x:70.8;--y:31.2;--w:11.4;--r:-6deg;--z:3;--mx:50;--my:84;--mw:38"><img src="{o}la-postcard.jpg" alt="" aria-hidden="true"></div>
-    <div class="thing flat" style="--x:76.2;--y:44.6;--w:7.8;--r:5deg;--z:3;--mx:47;--my:131;--mw:21"><span class="print snap"><img src="{o}palms.jpg" alt="" aria-hidden="true"></span></div>
+    <a class="thing" data-kind="ball" href="https://www.nba.com/" target="_blank" rel="noopener" aria-label="NBA.com" style="--x:44.6;--y:20.6;--w:15.2;--h:3.2;--z:7;--mx:4;--my:104;--mw:38"><img class="spin" src="{o}basketball.webp" alt=""></a>
+    <div class="thing flat" style="--x:61.6;--y:19.4;--w:10;--r:-6deg;--z:3;--mx:50;--my:84;--mw:38"><img src="{o}la-postcard.jpg" alt="" aria-hidden="true"></div>
+    <div class="thing" style="--x:62;--y:27.6;--w:8.8;--r:-10deg;--h:1.8;--z:7;--mx:46;--my:106;--mw:25"><img src="{o}controller.webp" alt="" aria-hidden="true"></div>
+    <div class="thing flat" style="--x:73.6;--y:17.8;--w:6.6;--r:5deg;--z:3;--mx:47;--my:131;--mw:21"><span class="print snap"><img src="{o}palms.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat m-hide" style="--x:72.4;--y:27.4;--w:10.4;--r:-3deg;--z:4"><span class="print snap"><img src="{o}bigsur.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing" style="--x:86;--y:17.8;--w:10;--r:-8deg;--h:2.2;--z:6;--mx:73;--my:104;--mw:23"><img src="{o}headphones.webp" alt="" aria-hidden="true"></div>
 
-    <div class="thing flat m-hide" style="--x:50;--y:47.4;--w:12.4;--r:-3deg;--z:3"><span class="print snap"><img src="{o}bigsur.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing" data-kind="ball" style="--x:51.4;--y:30.4;--w:17.4;--h:3.4;--z:7;--mx:4;--my:104;--mw:38"><img class="spin" src="{o}basketball.webp" alt="" aria-hidden="true"></div>
-    <div class="thing" style="--x:64.4;--y:45.4;--w:10.4;--r:-10deg;--h:1.8;--z:7;--mx:46;--my:106;--mw:25"><img src="{o}controller.webp" alt="" aria-hidden="true"></div>
-
-    <div class="thing flat" style="--x:5;--y:61;--w:13.6;--r:-3deg;--z:3;--mx:4;--my:164;--mw:45"><span class="print"><img src="{o}card-eiffel.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat" style="--x:17.4;--y:62.2;--w:13.6;--r:2deg;--z:4;--mx:51;--my:167;--mw:45"><span class="print"><img src="{o}card-venice.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat" style="--x:29.8;--y:60.6;--w:13.6;--r:-1.5deg;--z:3;--mx:5;--my:197;--mw:45"><span class="print"><img src="{o}card-greatwall.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat" style="--x:42.2;--y:62.4;--w:13.6;--r:3deg;--z:4;--mx:50;--my:200;--mw:45"><span class="print"><img src="{o}card-taj.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat m-hide" style="--x:54.6;--y:60.8;--w:13.6;--r:-2deg;--z:3"><span class="print"><img src="{o}card-neuschwanstein.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat m-hide" style="--x:67;--y:62.6;--w:13.6;--r:1.5deg;--z:4"><span class="print"><img src="{o}card-liberty.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat m-hide" style="--x:81.4;--y:61;--w:9.4;--r:5deg;--z:5"><span class="print"><img src="{o}card-sphinx.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:43.2;--y:40.2;--w:10.6;--r:-3deg;--z:3;--mx:4;--my:164;--mw:45"><span class="print"><img src="{o}card-eiffel.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:51;--y:41.2;--w:10.6;--r:2deg;--z:4;--mx:51;--my:167;--mw:45"><span class="print"><img src="{o}card-venice.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:58.8;--y:40;--w:10.6;--r:-1.5deg;--z:3;--mx:5;--my:197;--mw:45"><span class="print"><img src="{o}card-greatwall.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat" style="--x:66.6;--y:41.4;--w:10.6;--r:3deg;--z:4;--mx:50;--my:200;--mw:45"><span class="print"><img src="{o}card-taj.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat m-hide" style="--x:74.4;--y:40;--w:10.6;--r:-2deg;--z:3"><span class="print"><img src="{o}card-neuschwanstein.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat m-hide" style="--x:82.2;--y:41.2;--w:10.6;--r:1.5deg;--z:4"><span class="print"><img src="{o}card-liberty.jpg" alt="" aria-hidden="true"></span></div>
+    <div class="thing flat m-hide" style="--x:91.6;--y:38.4;--w:7.2;--r:5deg;--z:5"><span class="print"><img src="{o}card-sphinx.jpg" alt="" aria-hidden="true"></span></div>
     </div>
     <span class="hand hint" aria-hidden="true">go on, move things around</span>
     <button class="tidy" type="button" hidden data-tidy>Tidy the desk</button>
@@ -519,13 +526,33 @@ def credits():
     page("credits/index.html", "Object photos, Yuxin Li", "Sources of the object photographs used on this site.", body, "", r)
 
 
+def restyle_articles():
+    """The two blog articles were built by the earlier site. Their content stays as it is; this gives them the
+    current header and footer, removes the old profile sidebar, and adds the stylesheets that put them on paper.
+    Safe to run again on a page that has already been converted."""
+    import re
+    root = "../../"
+    for f in sorted((OUT / "blog").glob("*/index.html")):
+        s = f.read_text(encoding="utf-8")
+        if "research-essay" not in s:
+            continue
+        s = re.sub(r'<a class="skip-link"[^>]*>.*?</a>', '', s, flags=re.S)
+        s = re.sub(r'<header class="site-header wrap">.*?</header>', lambda m: header_html(root, "Blog"), s, count=1, flags=re.S)
+        s = re.sub(r'<aside class="profile-sidebar">.*?</aside>', '', s, count=1, flags=re.S)
+        s = re.sub(r'<footer class="[^"]*wrap">.*?</footer>', lambda m: footer_html(root), s, count=1, flags=re.S)
+        if "assets/article.css" not in s:
+            s = s.replace("</head>", f'<link rel="stylesheet" href="{root}assets/site.css"><link rel="stylesheet" href="{root}assets/article.css"></head>', 1)
+        s = s.replace(f'<link rel="icon" href="{root}favicon.svg"', f'<link rel="icon" href="{root}assets/img/favicon.svg"')
+        f.write_text(s, encoding="utf-8")
+
+
 def notfound():
     body = head("Not here", "This page has moved or never existed.") + '<div class="wrap"><p class="links" style="margin-top:28px"><a href="/">Back to the desk</a></p></div>'
     page("404.html", "Page not found, Yuxin Li", "Page not found.", body, "", "/")
 
 
 if __name__ == "__main__":
-    for f in (home, publications, blog, projects, sciencesight, cv, gallery, credits, notfound):
+    for f in (home, publications, blog, projects, sciencesight, cv, gallery, credits, notfound, restyle_articles):
         f()
     (OUT / "assets" / "site.js").write_text(SITE_JS, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")

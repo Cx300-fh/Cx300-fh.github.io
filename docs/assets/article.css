@@ -1,0 +1,41 @@
+/* The two long articles keep the markup and figures of the earlier site.
+   This sheet, loaded after site.css, puts them on the same desk and paper as the rest. */
+:root { --primary: #d2382a; --border: #d5d4ce; --background: #e8e7e2; --foreground: #161615; --muted: #f0f0ec; --muted-foreground: #5a5a56; }
+
+.archive-layout, .planner-survey-page .archive-layout { display: block; width: var(--wrap); margin-inline: auto; padding: 48px 0 0; }
+.archive-main { max-width: none; min-width: 0; }
+
+.page-heading, .planner-survey-page .page-heading { max-width: 1040px; margin: 0 auto 30px; padding: 0; border: 0; }
+.page-heading .eyebrow { font-family: var(--typed); font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--graphite); }
+.page-heading h1, .planner-survey-page .page-heading h1 { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 5vw, 66px); line-height: 1; letter-spacing: -0.03em; max-width: 18em; margin: 12px 0 16px; color: var(--ink); text-wrap: balance; }
+.page-heading h1 .accent { color: var(--red); }
+.page-heading > p:last-child, .planner-survey-page .page-heading > p:last-child { font-size: 19px; line-height: 1.5; color: var(--graphite); max-width: 62ch; margin: 0; }
+
+.research-essay, .planner-survey { max-width: 1040px; margin: 0 auto; padding: 46px 56px 60px; color: #2b2b29; background: #f5f5f2 url("tex/paper.png"); box-shadow: 0 1px 1px rgba(22,22,21,.10), 0 10px 22px -10px rgba(22,22,21,.28); font-family: var(--body); }
+.research-essay h2, .planner-survey .survey-section h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: var(--ink); }
+.planner-survey .survey-section h3 { font-family: var(--display); font-weight: 700; color: var(--ink); }
+.essay-lede, .planner-survey .essay-lede { font-family: var(--body) !important; color: var(--ink) !important; }
+.essay-meta, .survey-section-index { font-family: var(--typed); font-size: 14px; letter-spacing: 0; color: var(--graphite); text-transform: none; }
+.research-essay a { text-decoration-color: var(--red); }
+.essay-link, .survey-ref { color: var(--red); }
+.essay-link { border-bottom-color: rgba(210,56,42,.4); }
+
+.lang-switch { background: #fff; border-color: var(--ink); font-family: var(--body); font-size: 14px; font-weight: 700; }
+.lang-zh { background: var(--ink); }
+.lang-input:checked ~ .lang-switch .lang-en { background: var(--ink); }
+.lang-input:focus-visible ~ .lang-switch { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.essay-figure { background: #fff; border-color: var(--rule); }
+.core-stage > strong { font-family: var(--display); }
+.core-stage.s2 { border-top-color: var(--red); }
+.survey-claim { background: #fff; border-color: var(--rule); border-left-color: var(--red); }
+.survey-toc a { color: var(--graphite); }
+
+.site-header .mark, .site-footer a { color: var(--ink); }
+.site-footer { color: var(--ink); }
+.site-footer a { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+@media screen and (max-width: 820px) {
+  .archive-layout, .planner-survey-page .archive-layout { padding-top: 28px; }
+  .research-essay, .planner-survey { padding: 28px 20px 36px; margin-inline: -8px; }
+}
