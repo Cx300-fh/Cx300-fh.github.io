@@ -1,28 +1,21 @@
 # Website maintenance
 
-This repository hosts Yuxin Li's personal research homepage.
+This repository hosts Yuxin Li's personal homepage.
 
 - Public site: https://cx300-fh.github.io/
-- Primary repository: `Cx300-fh/Cx300-fh.github.io`.
-- The original profile repository keeps a working copy at https://cx300-fh.github.io/Cx300-fh/.
-- Publishing source: `main` branch, `/docs` folder (GitHub Pages).
-- Editable source: `website/`.
-- English CV: `website/public/Yuxin-Li-CV.pdf`.
+- Publishing source: `main` branch, `/docs` folder (GitHub Pages). Pushing to `main` publishes.
+- The pages are plain HTML written by `build.py`. Text content lives in the dictionaries at the top of that file; the look lives in `docs/assets/site.css`; the desk interactions live in `SITE_JS` inside `build.py`.
 
-The five navigation tabs are Blog, CV, Publications, Gallery, and Projects. Shared navigation and the profile sidebar live in `website/components/site.tsx`. Paper, project, and experience data live in `website/lib/content.ts`. Styling lives in `website/app/globals.css`.
-
-Blog posts are intentionally empty. The image-card layout is ready in `website/app/blog/page.tsx`. To add an article, create its page under `website/app/blog/<slug>/page.tsx`, then add a record to `website/lib/posts.ts` with its title, excerpt, image, category, tags, date, reading time, and matching route. Unpublished drafts should stay out of that array. Gallery content lives in `website/app/gallery/page.tsx`.
-
-Project cover images are conceptual diagrams, not photographs of the competition systems. Publication figures link back to their original project pages.
-
-To update the website, edit the relevant source files, then run:
+To change the site, edit `build.py` (or the stylesheet), then run:
 
 ```sh
-cd website
-npm ci
-npm run build
+python3 build.py
 ```
 
-Copy all files from `website/dist/client/` into `docs/`, including `.nojekyll`, and commit the changes. GitHub Pages publishes updates pushed to `main`.
+It rewrites the HTML pages in `docs/`. Images, fonts, the film and the PDFs stay where they are, under `docs/assets/`. Commit and push.
 
-The website uses relative asset URLs and native JavaScript interactions, and supports reduced motion. It does not require a database or server.
+Notes
+
+- The two blog articles under `docs/blog/<slug>/` are still the pages built from the earlier `website/` source, together with `docs/_next/`, `docs/interactives/`, `docs/images/` and `docs/interactions.js`. Do not delete those folders.
+- `website/` is the earlier source and is no longer what the homepage is built from. The workflow `.github/workflows/build-pages.yml` rebuilds `docs/` from `website/` and deletes everything else in `docs/` whenever a file under `website/` changes. Do not edit `website/` or run that workflow unless you mean to go back to the earlier site.
+- Object photographs, prints and postcards on the desk are public-domain or CC0 images; sources are listed at `/credits/`.

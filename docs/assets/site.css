@@ -61,7 +61,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ---- hero: the desk. One view (from above), one light (top left), sizes true to each other. */
 .hero { position: relative; container-type: inline-size; width: min(1500px, 100%); margin: 0 auto; }
-.desk { position: relative; height: 61cqw; }
+.desk { position: relative; height: 75cqw; }
 .hero-text { position: absolute; left: 5cqw; top: 5.4cqw; width: 39cqw; z-index: 2; }
 .hero h1 { font-family: var(--display); font-weight: 800; font-size: 7.9cqw; line-height: .86; letter-spacing: -0.035em; text-transform: uppercase; white-space: nowrap; }
 .hero .intro { margin-top: 2.1cqw; font-size: clamp(17px, 1.52cqw, 23px); line-height: 1.45; max-width: 36cqw; }
@@ -92,7 +92,7 @@ a.thing:hover .tag, a.thing:focus-visible .tag { color: var(--red); }
 .hero-map { clip-path: polygon(1% 3%, 9% 0, 22% 2%, 37% 0, 52% 3%, 68% 1%, 83% 3%, 99% 0, 100% 16%, 98% 33%, 100% 51%, 97% 68%, 100% 84%, 98% 100%, 82% 97%, 66% 100%, 50% 97%, 33% 99%, 17% 96%, 2% 99%, 0 82%, 3% 66%, 0 49%, 2% 31%, 0 15%); filter: saturate(.85); }
 .pile { display: contents; }
 .sticker { border-radius: 50%; border: .3cqw solid #fff; aspect-ratio: 1; object-fit: cover; }
-.hint { position: absolute; left: 5.2cqw; top: 56cqw; font-size: 1.7cqw; transform: rotate(-2deg); color: var(--graphite); white-space: nowrap; }
+.hint { position: absolute; left: 5.2cqw; top: 55.4cqw; font-size: 1.7cqw; transform: rotate(-2deg); color: var(--graphite); white-space: nowrap; }
 .tidy { position: absolute; right: 3cqw; bottom: 1cqw; font: inherit; font-size: 15px; font-weight: 700; background: var(--paper); border: 1.5px solid var(--ink); padding: 6px 12px; cursor: pointer; z-index: 40; color: var(--ink); }
 .tidy[hidden] { display: none; }
 .tidy:hover { background: var(--ink); color: var(--paper); }
@@ -231,7 +231,7 @@ a.thing:hover .tag, a.thing:focus-visible .tag { color: var(--red); }
   .site-header nav { gap: 4px 18px; font-size: 16px; justify-content: flex-start; }
   .desk { height: auto; }
   .hero-text { position: static; width: auto; padding: 22px 24px 0; }
-  .pile { display: block; position: relative; height: 172cqw; margin-top: 18px; }
+  .pile { display: block; position: relative; height: 242cqw; margin-top: 18px; }
   .thing > .print { padding: 1.1cqw; }
   .thing > .print.snap { padding: 1cqw 1cqw 3.6cqw; }
   .thing .tape { width: 12cqw; height: 3.2cqw; }
