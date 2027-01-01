@@ -119,7 +119,6 @@ CREDITS = [
     ("Painting", "Vincent van Gogh, Wheat Field with Cypresses, The Metropolitan Museum of Art", "Van Gogh", "Public domain", "https://commons.wikimedia.org/wiki/File:Wheat-Field-with-Cypresses-(1889)-Vincent-van-Gogh-Met.jpg"),
     ("Postcard", "Greetings from Los Angeles, large-letter postcard", "Unknown", "Public domain", "https://commons.wikimedia.org/wiki/File:602,_Greetings_from_(NBY_436165).jpg"),
     ("Photo, palms", "Venice Beach palm trees at sunset", "Stuart Guest-Smith (Unsplash)", "CC0", "https://commons.wikimedia.org/wiki/File:Venice_Beach_palm_trees_at_sunset_(Unsplash).jpg"),
-    ("Photo, coast", "Big Sur", "Andrew Coelho (Unsplash)", "CC0", "https://commons.wikimedia.org/wiki/File:Big_Sur_(Unsplash_ZgzPkzJtvYU).jpg"),
     ("Postcard, Paris", "Eiffel Tower and fountain, Exposition Universelle, 1889, photochrom", "Library of Congress", "Public domain", "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_fountain,_Exposition_Universal,_1889,_Paris,_France.jpg"),
     ("Postcard, Venice", "Grand Canal, photochrom", "Detroit Publishing Co.", "Public domain", "https://commons.wikimedia.org/wiki/File:Grand_Canal_photochrom_2c.jpg"),
     ("Postcard, Great Wall", "Evocative view of the Great Wall of China", "Wikimedia Commons contributor", "CC0", "https://commons.wikimedia.org/wiki/File:Evocative_view_of_the_Great_Wall_of_China.jpg"),
@@ -147,52 +146,130 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   });
 });
 
-// the desk: with a mouse, everything on it can be picked up and moved. A short click on a paper still opens its page.
+// gallery: a print opens large; click outside, the button or Esc closes it
+(function () {
+  var links = document.querySelectorAll('[data-zoom]');
+  if (!links.length || !window.HTMLDialogElement) return;
+  var d = document.createElement('dialog');
+  d.className = 'lightbox';
+  d.innerHTML = '<img alt=""><form method="dialog"><button>Close</button></form>';
+  document.body.appendChild(d);
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var img = d.querySelector('img');
+      img.src = a.href; img.alt = a.querySelector('img').alt;
+      d.showModal();
+    });
+  });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+
+// the desk
 (function () {
   var desk = document.querySelector('[data-desk]');
-  if (!desk || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (!desk) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var things = [].slice.call(desk.querySelectorAll('.thing'));
+
+  // once per visit, the things are set down one after another
+  if (!reduce && things[0].animate) {
+    var seen = false;
+    try { seen = sessionStorage.getItem('desk'); sessionStorage.setItem('desk', '1'); } catch (e) {}
+    if (!seen) {
+      var lift = desk.offsetWidth * 0.03;
+      things.forEach(function (el, i) {
+        var a = (i % 2 ? 1 : -1) * (4 + (i % 5) * 2);
+        el.animate([{ opacity: 0, scale: '1.16', rotate: a + 'deg', translate: '0 ' + (-lift) + 'px' }, { opacity: 1, offset: 0.6 }, {}],
+          { duration: 620, delay: 120 + i * 38, easing: 'cubic-bezier(.2,.9,.3,1.12)', fill: 'backwards' });
+      });
+    }
+  }
+
+  // with a mouse, everything can be picked up, thrown and put back. A short click on a paper still opens its page.
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   desk.classList.add('live');
-  var tidy = desk.querySelector('[data-tidy]'), top = 30;
-  desk.querySelectorAll('.thing').forEach(function (el) {
-    var sx, sy, ox = 0, oy = 0, dx = 0, dy = 0, moved = false, spin = 0, kind = el.dataset.kind;
+  var tidy = desk.querySelector('[data-tidy]'), shuffle = desk.querySelector('[data-shuffle]'), top = 30, raf = 0;
+
+  // depth: taller things shift a little against the pointer
+  if (!reduce) desk.addEventListener('pointermove', function (e) {
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      var r = desk.getBoundingClientRect();
+      desk.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      desk.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+  });
+
+  things.forEach(function (el) {
+    var sx, sy, lx, ly, lt = 0, ox = 0, oy = 0, dx = 0, dy = 0, vx = 0, vy = 0, moved = false, coast = 0, turns = 0;
+    var kind = el.dataset.kind, spinEl = el.querySelector('.spin');
+    function place() {
+      el.style.setProperty('--dx', dx + 'px'); el.style.setProperty('--dy', dy + 'px');
+      if (kind === 'ball') spinEl.style.setProperty('--spin', (dx / (el.offsetWidth / 2) * 57.3) + 'deg');   // a ball rolls as far as it travels
+    }
+    function glide() {                               // let go while moving and it slides on, slowing down
+      var last = performance.now();
+      coast = requestAnimationFrame(function step(now) {
+        var dt = Math.min(32, now - last); last = now;
+        dx += vx * dt; dy += vy * dt;
+        var f = Math.pow(0.994, dt); vx *= f; vy *= f;
+        var r = el.getBoundingClientRect(), d = desk.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        if ((cx < d.left && vx < 0) || (cx > d.right && vx > 0)) vx = -vx * 0.4;
+        if ((cy < d.top && vy < 0) || (cy > d.bottom && vy > 0)) vy = -vy * 0.4;
+        place();
+        if (Math.abs(vx) + Math.abs(vy) > 0.02) coast = requestAnimationFrame(step);
+      });
+    }
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
     el.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;
-      sx = e.clientX; sy = e.clientY; moved = false;
+      cancelAnimationFrame(coast);
+      sx = lx = e.clientX; sy = ly = e.clientY; lt = e.timeStamp; vx = vy = 0; ox = dx; oy = dy; moved = false;
       el.classList.remove('back'); el.classList.add('held'); el.style.zIndex = ++top;
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', function (e) {
       if (!el.classList.contains('held')) return;
       dx = ox + e.clientX - sx; dy = oy + e.clientY - sy;
+      var dt = Math.max(1, e.timeStamp - lt);
+      vx = 0.7 * vx + 0.3 * (e.clientX - lx) / dt; vy = 0.7 * vy + 0.3 * (e.clientY - ly) / dt;
+      lx = e.clientX; ly = e.clientY; lt = e.timeStamp;
       if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 5) moved = true;
-      el.style.setProperty('--dx', dx + 'px'); el.style.setProperty('--dy', dy + 'px');
-      if (kind === 'ball') {                       // a ball rolls as far as it travels
-        var r = el.offsetWidth / 2; spin = dx / r * 57.3;
-        el.querySelector('.spin').style.setProperty('--spin', spin + 'deg');
-      }
+      el.style.setProperty('--tilt', Math.max(-7, Math.min(7, vx * 5)) + 'deg');      // it swings a little as it is carried
+      place();
     });
-    function drop() {
+    function drop(e) {
       if (!el.classList.contains('held')) return;
-      el.classList.remove('held'); ox = dx; oy = dy;
+      el.classList.remove('held'); el.style.setProperty('--tilt', '0deg');
       if (moved && tidy) tidy.hidden = false;
+      if (e.timeStamp - lt > 80) vx = vy = 0;         // it was held still before letting go
+      if (!reduce && moved && Math.abs(vx) + Math.abs(vy) > 0.25) glide();
     }
     el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
     el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } });
-    if (kind === 'record') {                       // a short click on the record gives it a turn
-      el.addEventListener('click', function () {
-        spin += 360; var img = el.querySelector('.spin');
-        img.style.transition = 'transform 1.6s cubic-bezier(.3,.6,.2,1)'; img.style.setProperty('--spin', spin + 'deg');
-      });
-    }
-    el._reset = function () {
-      ox = oy = dx = dy = 0; el.classList.add('back'); el.style.zIndex = '';
-      el.style.setProperty('--dx', '0px'); el.style.setProperty('--dy', '0px');
-      if (kind === 'ball') { spin = 0; el.querySelector('.spin').style.setProperty('--spin', '0deg'); }
+    if (kind === 'record') el.addEventListener('click', function () {                   // a short click gives the record a turn
+      turns += 360; spinEl.style.transition = 'transform 1.6s cubic-bezier(.3,.6,.2,1)'; spinEl.style.setProperty('--spin', turns + 'deg');
+    });
+    el._move = function (x, y, tilt) {
+      cancelAnimationFrame(coast); vx = vy = 0; dx = ox = x; dy = oy = y;
+      el.classList.add('back'); el.style.setProperty('--tilt', tilt + 'deg'); place();
     };
   });
+
+  if (shuffle) shuffle.addEventListener('click', function () {
+    var s = desk.offsetWidth * 0.045;
+    things.forEach(function (el) {
+      if (el.tagName === 'A' && !el.dataset.kind) return;                  // the papers that are links stay where they are
+      el._move((Math.random() * 2 - 1) * s, (Math.random() * 2 - 1) * s, Math.random() * 16 - 8);
+      el.style.zIndex = 10 + Math.floor(Math.random() * 15);
+    });
+    if (tidy) tidy.hidden = false;
+  });
   if (tidy) tidy.addEventListener('click', function () {
-    desk.querySelectorAll('.thing').forEach(function (el) { el._reset(); }); tidy.hidden = true; top = 30;
+    things.forEach(function (el) { el._move(0, 0, 0); el.style.zIndex = ''; });
+    tidy.hidden = true; top = 30;
   });
 })();
 """
@@ -303,7 +380,7 @@ def home():
       <div class="links"><a href="cv/">CV</a><a href="https://github.com/Cx300-fh">GitHub</a><a href="mailto:{EMAIL}">Email</a></div>
     </div>
 
-    <a class="thing flat m-hide" href="cv/" style="--x:4.6;--y:26.2;--w:10.2;--r:-1.5deg;--z:4">
+    <a class="thing flat m-hide" href="cv/" style="--x:4.6;--y:26.2;--w:10.2;--r:-1.5deg;--z:4;view-transition-name:sheet-cv">
       <img class="sheet-img" src="{r}assets/img/cv-sheet.jpg" alt="Curriculum vitae" width="700" height="991">
       <span class="idphoto"><span class="tape"></span><img src="{r}assets/img/id-photo.jpg" alt=""></span><span class="tag hand">CV</span></a>
     <a class="thing flat m-hide" href="publications/" style="--x:16.8;--y:26.2;--w:14.2;--z:4">
@@ -311,7 +388,7 @@ def home():
       <span class="tag hand">papers</span></a>
     <a class="thing flat m-hide" href="blog/" style="--x:32.6;--y:26.6;--w:8.4;--r:2deg;--z:4">
       <span class="minicard">Planner × Skill<br>Astra: Embodiment<br>Is Not Dead</span><span class="tag hand">notes</span></a>
-    <a class="thing flat m-hide" href="projects/sciencesight/" style="--x:16.8;--y:41.4;--w:23.6;--r:-1deg;--z:4" aria-label="ScienceSight, the film">
+    <a class="thing flat m-hide" href="projects/sciencesight/" style="--x:16.8;--y:41.4;--w:23.6;--r:-1deg;--z:4;view-transition-name:film" aria-label="ScienceSight, the film">
       {strip(r, [1, 3, 8, 9, 11])}<span class="tag hand">ScienceSight, the film</span></a>
 
     <div class="pile">
@@ -326,11 +403,11 @@ def home():
     <div class="thing" style="--x:86.4;--y:3.4;--w:10.8;--r:-12deg;--h:2.4;--z:6;--mx:8;--my:71;--mw:31"><img src="{o}camera-top.webp" alt="" aria-hidden="true"></div>
     <div class="thing" style="--x:96.6;--y:13.2;--w:2.1;--r:14deg;--h:1.6;--z:7;--mx:42;--my:92;--mw:6"><img src="{o}film.webp" alt="" aria-hidden="true"></div>
 
-    <a class="thing" data-kind="ball" href="https://www.nba.com/" target="_blank" rel="noopener" aria-label="NBA.com" style="--x:44.6;--y:20.6;--w:15.2;--h:3.2;--z:7;--mx:4;--my:104;--mw:38"><img class="spin" src="{o}basketball.webp" alt=""></a>
+    <a class="thing" data-kind="ball" href="https://cx300-fh.github.io/NBA/" aria-label="Courtside, my NBA site" style="--x:44.6;--y:20.6;--w:15.2;--h:3.2;--z:7;--mx:4;--my:104;--mw:38"><img class="spin" src="{o}basketball.webp" alt=""><span class="tag hand">Courtside, my NBA site</span></a>
     <div class="thing flat" style="--x:61.6;--y:19.4;--w:10;--r:-6deg;--z:3;--mx:50;--my:84;--mw:38"><img src="{o}la-postcard.jpg" alt="" aria-hidden="true"></div>
     <div class="thing" style="--x:62;--y:27.6;--w:8.8;--r:-10deg;--h:1.8;--z:7;--mx:46;--my:106;--mw:25"><img src="{o}controller.webp" alt="" aria-hidden="true"></div>
     <div class="thing flat" style="--x:73.6;--y:17.8;--w:6.6;--r:5deg;--z:3;--mx:47;--my:131;--mw:21"><span class="print snap"><img src="{o}palms.jpg" alt="" aria-hidden="true"></span></div>
-    <div class="thing flat m-hide" style="--x:72.4;--y:27.4;--w:10.4;--r:-3deg;--z:4"><span class="print snap"><img src="{o}bigsur.jpg" alt="" aria-hidden="true"></span></div>
+    <a class="thing flat m-hide" href="gallery/" style="--x:72.4;--y:27.4;--w:10.4;--r:-3deg;--z:4"><span class="print snap"><img src="{o}snap-skyline.jpg" alt="Gallery"></span><span class="tag hand">gallery</span></a>
     <div class="thing" style="--x:86;--y:17.8;--w:10;--r:-8deg;--h:2.2;--z:6;--mx:73;--my:104;--mw:23"><img src="{o}headphones.webp" alt="" aria-hidden="true"></div>
 
     <div class="thing flat" style="--x:43.2;--y:40.2;--w:10.6;--r:-3deg;--z:3;--mx:4;--my:164;--mw:45"><span class="print"><img src="{o}card-eiffel.jpg" alt="" aria-hidden="true"></span></div>
@@ -341,7 +418,7 @@ def home():
     <div class="thing flat m-hide" style="--x:82.2;--y:41.2;--w:10.6;--r:1.5deg;--z:4"><span class="print"><img src="{o}card-liberty.jpg" alt="" aria-hidden="true"></span></div>
     <div class="thing flat m-hide" style="--x:91.6;--y:38.4;--w:7.2;--r:5deg;--z:5"><span class="print"><img src="{o}card-sphinx.jpg" alt="" aria-hidden="true"></span></div>
     </div>
-    <span class="hand hint" aria-hidden="true">go on, move things around</span>
+    <span class="hand hint"><span aria-hidden="true">go on, move things around, or </span><button type="button" data-shuffle>shuffle</button></span>
     <button class="tidy" type="button" hidden data-tidy>Tidy the desk</button>
   </div>
 </section>
@@ -445,7 +522,7 @@ def sciencesight():
     body = f"""<div class="page-head wrap"><h1 class="page-title" style="text-transform:none"><span style="font-weight:300">Science</span>Sight</h1>
 <p class="lede">A benchmark for scientific judgment in AI-led experiments. November 2026 to present.</p></div>
 <div class="wrap">
-  <div style="margin-top:36px;max-width:980px">{film(r)}</div>
+  <div style="margin-top:36px;max-width:980px;view-transition-name:film">{film(r)}</div>
   <div class="doc sheet">
     <h2>What it asks</h2>
     <p class="pair" style="margin-top:16px"><b>AI can run the experiment<span class="dot">.</span></b><span>Can it read the result?</span></p>
@@ -490,7 +567,7 @@ def cv():
                 f'<ul>{"".join(f"<li>{escape(x)}</li>" for x in e["points"])}</ul></div></article>')
     body = head("CV") + f"""<div class="wrap">
   <div class="cv-actions"><a href="{r}assets/Yuxin-Li-CV.pdf" download>Download PDF (English)</a><a href="{r}assets/Yuxin-Li-CV-zh.pdf" download>下载中文版 PDF</a></div>
-  <div class="doc sheet cv">
+  <div class="doc sheet cv" style="view-transition-name:sheet-cv">
     <header><h1>Yuxin Li</h1><p>{EMAIL} &nbsp;|&nbsp; cx300-fh.github.io &nbsp;|&nbsp; github.com/Cx300-fh</p></header>
     <h2>Education</h2>
     <article class="entry"><h3>Tsinghua University</h3><p class="when">Aug 2024 – Jun 2028</p><div class="body"><p class="role">Electronic Information Science and Technology, Xinya College. GPA 3.7/4.0</p>
@@ -508,9 +585,15 @@ def cv():
 
 def gallery():
     r = "../"
-    body = head("Gallery", "Away from the papers.") + f"""<div class="wrap"><div class="gallery">
-  <figure style="--r:-1.8deg"><span class="tape" style="left:36%;top:-14px;transform:rotate(-4deg)"></span>
-    <div class="print"><img src="{r}assets/img/dog.jpg" alt="A fluffy puppy wearing a backwards black baseball cap" width="800" height="800"></div>
+    shots = [("g-portrait", "Yuxin in dark sunglasses and a cable-knit sweater, studio portrait", "studio day", "-1.6deg", 667, 1000, ""),
+             ("g-skyline", "Yuxin by the water at night, a lit skyline behind", "city lights", "1.4deg", 1000, 667, ""),
+             ("g-hall", "Yuxin in sunglasses, turning round in a row of auditorium seats", "back row", "-1deg", 1000, 563, "")]
+    figs = "".join(f"""<figure style="--r:{rot};{vt}"><span class="tape" style="left:38%;top:0;transform:rotate(-4deg)"></span>
+    <a class="print" href="{r}assets/img/{name}-full.jpg" data-zoom><img src="{r}assets/img/{name}.jpg" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a>
+    <figcaption class="hand">{cap}</figcaption></figure>""" for name, alt, cap, rot, w, h, vt in shots)
+    body = head("Gallery", "Away from the papers.") + f"""<div class="wrap"><div class="gallery">{figs}
+  <figure style="--r:2deg"><span class="tape" style="left:36%;top:0;transform:rotate(3deg)"></span>
+    <a class="print" href="{r}assets/img/dog.jpg" data-zoom><img src="{r}assets/img/dog.jpg" alt="A fluffy puppy wearing a backwards black baseball cap" width="800" height="800" loading="lazy"></a>
     <figcaption class="hand">same curiosity, different hat</figcaption></figure>
 </div></div>"""
     page("gallery/index.html", "Gallery, Yuxin Li", "A small personal corner.", body, "Gallery", r)
